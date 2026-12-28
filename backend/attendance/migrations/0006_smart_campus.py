@@ -1,0 +1,213 @@
+from django.db import migrations, models
+import django.db.models.deletion
+
+
+class Migration(migrations.Migration):
+    dependencies = [("attendance", "0005_add_paymenttransaction_and_fields")]
+
+    operations = [
+        migrations.CreateModel(
+            name="AttendanceSession",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("subject", models.CharField(max_length=120)),
+                ("department", models.CharField(blank=True, default="", max_length=100)),
+                ("year", models.IntegerField(default=1)),
+                ("semester", models.IntegerField(default=1)),
+                ("section", models.CharField(default="A", max_length=5)),
+                ("latitude", models.DecimalField(blank=True, decimal_places=6, max_digits=9, null=True)),
+                ("longitude", models.DecimalField(blank=True, decimal_places=6, max_digits=9, null=True)),
+                ("radius", models.IntegerField(default=100)),
+                ("qr_token", models.CharField(max_length=100, unique=True)),
+                ("opened_by", models.CharField(blank=True, default="", max_length=100)),
+                ("opened_at", models.DateTimeField(auto_now_add=True)),
+                ("expires_at", models.DateTimeField()),
+                ("is_open", models.BooleanField(default=True)),
+            ],
+        ),
+        migrations.CreateModel(
+            name="ChatGroup",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("name", models.CharField(max_length=150)),
+                ("department", models.CharField(blank=True, default="", max_length=100)),
+                ("year", models.IntegerField(default=1)),
+                ("section", models.CharField(blank=True, default="", max_length=5)),
+                ("is_active", models.BooleanField(default=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+            ],
+        ),
+        migrations.CreateModel(
+            name="ChatMember",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("user_id", models.IntegerField()),
+                ("role", models.CharField(max_length=20)),
+                ("joined_at", models.DateTimeField(auto_now_add=True)),
+                ("is_muted", models.BooleanField(default=False)),
+                ("group", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="members", to="attendance.chatgroup")),
+            ],
+        ),
+        migrations.CreateModel(
+            name="ChatMessage",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("sender_id", models.IntegerField()),
+                ("sender_role", models.CharField(max_length=20)),
+                ("message", models.TextField()),
+                ("message_type", models.CharField(default="text", max_length=20)),
+                ("file_url", models.CharField(blank=True, default="", max_length=500)),
+                ("is_pinned", models.BooleanField(default=False)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("group", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="messages", to="attendance.chatgroup")),
+            ],
+        ),
+        migrations.CreateModel(
+            name="LeaveRequest",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("start_date", models.DateField()),
+                ("end_date", models.DateField()),
+                ("reason", models.TextField()),
+                ("status", models.CharField(choices=[("pending", "Pending"), ("approved", "Approved"), ("rejected", "Rejected")], default="pending", max_length=20)),
+                ("reviewed_by", models.CharField(blank=True, default="", max_length=100)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("student", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="leave_requests", to="attendance.student")),
+            ],
+        ),
+        migrations.CreateModel(
+            name="Assignment",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("title", models.CharField(max_length=200)),
+                ("description", models.TextField(blank=True)),
+                ("subject", models.CharField(max_length=120)),
+                ("due_date", models.DateField()),
+                ("created_by", models.CharField(max_length=100, blank=True, default="")),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+            ],
+        ),
+        migrations.CreateModel(
+            name="AssignmentSubmission",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("file_url", models.CharField(blank=True, default="", max_length=500)),
+                ("note", models.TextField(blank=True)),
+                ("score", models.DecimalField(blank=True, decimal_places=2, max_digits=5, null=True)),
+                ("feedback", models.TextField(blank=True)),
+                ("submitted_at", models.DateTimeField(auto_now_add=True)),
+                ("assignment", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="submissions", to="attendance.assignment")),
+                ("student", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="assignment_submissions", to="attendance.student")),
+            ],
+            options={"constraints": [models.UniqueConstraint(fields=("assignment", "student"), name="unique_assignment_student")]},
+        ),
+        migrations.CreateModel(
+            name="StudyMaterial",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("title", models.CharField(max_length=200)),
+                ("subject", models.CharField(max_length=120)),
+                ("file_url", models.CharField(max_length=500)),
+                ("created_by", models.CharField(blank=True, default="", max_length=100)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+            ],
+        ),
+        migrations.CreateModel(
+            name="CalendarEvent",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("title", models.CharField(max_length=200)),
+                ("description", models.TextField(blank=True)),
+                ("event_date", models.DateField()),
+                ("event_type", models.CharField(default="general", max_length=30)),
+                ("target_role", models.CharField(default="all", max_length=20)),
+                ("department", models.CharField(blank=True, default="", max_length=100)),
+                ("created_by", models.CharField(blank=True, default="", max_length=100)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+            ],
+        ),
+        migrations.CreateModel(
+            name="FeedbackTicket",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("category", models.CharField(default="general", max_length=50)),
+                ("subject", models.CharField(max_length=200)),
+                ("message", models.TextField()),
+                ("status", models.CharField(choices=[("open", "Open"), ("progress", "In Progress"), ("resolved", "Resolved")], default="open", max_length=20)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("student", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name="feedback_tickets", to="attendance.student")),
+            ],
+        ),
+        migrations.CreateModel(
+            name="PlacementDrive",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("company", models.CharField(max_length=150)),
+                ("role", models.CharField(max_length=150)),
+                ("package", models.CharField(blank=True, default="", max_length=50)),
+                ("eligibility", models.TextField(blank=True)),
+                ("drive_date", models.DateField()),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+            ],
+        ),
+        migrations.CreateModel(
+            name="PlacementApplication",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("status", models.CharField(choices=[("applied", "Applied"), ("shortlisted", "Shortlisted"), ("selected", "Selected"), ("rejected", "Rejected")], default="applied", max_length=20)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("drive", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="applications", to="attendance.placementdrive")),
+                ("student", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="placement_applications", to="attendance.student")),
+            ],
+            options={"constraints": [models.UniqueConstraint(fields=("drive", "student"), name="unique_drive_student")]},
+        ),
+        migrations.CreateModel(
+            name="Achievement",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("title", models.CharField(max_length=150)),
+                ("description", models.TextField(blank=True)),
+                ("points", models.IntegerField(default=0)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("student", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="achievements", to="attendance.student")),
+            ],
+        ),
+        migrations.CreateModel(
+            name="LibraryBook",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("isbn", models.CharField(blank=True, default="", max_length=50)),
+                ("title", models.CharField(max_length=200)),
+                ("author", models.CharField(max_length=150)),
+                ("category", models.CharField(blank=True, default="", max_length=100)),
+                ("total_copies", models.IntegerField(default=1)),
+                ("available_copies", models.IntegerField(default=1)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+            ],
+        ),
+        migrations.CreateModel(
+            name="LibraryLoan",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("issued_at", models.DateTimeField(auto_now_add=True)),
+                ("due_date", models.DateField()),
+                ("returned_at", models.DateTimeField(blank=True, null=True)),
+                ("status", models.CharField(default="issued", max_length=20)),
+                ("book", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="loans", to="attendance.librarybook")),
+                ("student", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="library_loans", to="attendance.student")),
+            ],
+        ),
+        migrations.CreateModel(
+            name="AuditLog",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("actor_id", models.IntegerField(blank=True, null=True)),
+                ("actor_role", models.CharField(blank=True, default="", max_length=20)),
+                ("action", models.CharField(max_length=30)),
+                ("entity", models.CharField(max_length=100)),
+                ("entity_id", models.IntegerField(blank=True, null=True)),
+                ("details", models.JSONField(default=dict, blank=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+            ],
+        ),
+    ]

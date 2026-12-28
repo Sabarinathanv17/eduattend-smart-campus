@@ -1,0 +1,9 @@
+{
+  "name": "EduAttend Smart Campus",
+  "short_name": "EduAttend",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0891b2",
+  "icons": []
+}

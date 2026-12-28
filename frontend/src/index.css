@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: 'Inter', sans-serif;
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+
+body,
+#root {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background-image: url("/images/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #0f172a;
+  background-color: transparent;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.glass-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  color: #334155;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-btn:hover {
+  background: rgba(248, 250, 252, 0.98);
+  transform: translateY(-1px);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(203, 213, 225, 0.95);
+  color: #0f172a;
+}
+
+.glass-input:focus {
+  border-color: rgba(96, 165, 250, 0.8);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.bg-white.rounded-2xl:not(input):not(textarea):not(select):not(button),
+.bg-white.rounded-xl:not(input):not(textarea):not(select):not(button) {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.bg-white.rounded-2xl.text-center:not(input):not(textarea):not(select):not(button),
+.bg-white.rounded-xl.text-center:not(input):not(textarea):not(select):not(button) {
+  color: #0f172a !important;
+}
+
+.glass-card,
+.bg-white.rounded-2xl:not(input):not(textarea):not(select):not(button),
+.bg-white.rounded-xl:not(input):not(textarea):not(select):not(button) {
+  color: #0f172a;
+}
+
+.glass-card .text-slate-800,
+.glass-card .text-slate-700,
+.glass-card .text-slate-600,
+.glass-card .text-slate-500,
+.glass-card .text-slate-400,
+.glass-card .text-slate-300,
+.glass-card .text-slate-200,
+.glass-card .text-slate-100,
+.bg-white.rounded-2xl .text-slate-800,
+.bg-white.rounded-2xl .text-slate-700,
+.bg-white.rounded-2xl .text-slate-600,
+.bg-white.rounded-2xl .text-slate-500,
+.bg-white.rounded-2xl .text-slate-400,
+.bg-white.rounded-2xl .text-slate-300,
+.bg-white.rounded-2xl .text-slate-200,
+.bg-white.rounded-2xl .text-slate-100,
+.bg-white.rounded-xl .text-slate-800,
+.bg-white.rounded-xl .text-slate-700,
+.bg-white.rounded-xl .text-slate-600,
+.bg-white.rounded-xl .text-slate-500,
+.bg-white.rounded-xl .text-slate-400,
+.bg-white.rounded-xl .text-slate-300,
+.bg-white.rounded-xl .text-slate-200,
+.bg-white.rounded-xl .text-slate-100 {
+  color: #334155 !important;
+}
+
+main .text-slate-300,
+main .text-slate-200,
+main .text-slate-100,
+main .text-slate-400,
+main .text-white:not(button):not(a) {
+  color: #334155 !important;
+}
+
+.glass-card .bg-slate-50,
+.bg-white.rounded-2xl .bg-slate-50,
+.bg-white.rounded-xl .bg-slate-50 {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+}
+
+.glass-card .bg-slate-100,
+.bg-white.rounded-2xl .bg-slate-100,
+.bg-white.rounded-xl .bg-slate-100 {
+  background-color: rgba(241, 245, 249, 0.95) !important;
+}
+
+.glass-card .bg-slate-200,
+.bg-white.rounded-2xl .bg-slate-200,
+.bg-white.rounded-xl .bg-slate-200 {
+  background-color: rgba(226, 232, 240, 0.95) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.dark-theme body,
+.dark-theme #root { background-color: #0f172a; background-image: none; color: #e2e8f0; }
+.dark-theme .glass-card,
+.dark-theme .glass-panel,
+.dark-theme .bg-white.rounded-2xl:not(input):not(textarea):not(select):not(button),
+.dark-theme .bg-white.rounded-xl:not(input):not(textarea):not(select):not(button) { background: rgba(15, 23, 42, 0.94) !important; border-color: rgba(71,85,105,.65) !important; color: #e2e8f0 !important; }
+.dark-theme .text-slate-800, .dark-theme .text-slate-700, .dark-theme .text-slate-600 { color: #e2e8f0 !important; }
+.dark-theme .text-slate-500, .dark-theme .text-slate-400 { color: #94a3b8 !important; }
+.dark-theme .bg-slate-50 { background-color: rgba(30,41,59,.9) !important; }
+.dark-theme .bg-slate-100 { background-color: rgba(51,65,85,.85) !important; }
+.dark-theme input, .dark-theme textarea, .dark-theme select { background: #1e293b !important; color: #e2e8f0 !important; border-color: #475569 !important; }
+.dark-theme header { background: rgba(15,23,42,.92) !important; border-color: #334155 !important; }
